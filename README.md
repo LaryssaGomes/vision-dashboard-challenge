@@ -31,6 +31,12 @@ loading state needed for a dataset this size.
 Pinned to `next@14.2.35` (not `14.2.4`) to avoid a known CVE in the line — small thing,
 but access/security hygiene is explicitly part of the role.
 
+**Deliberately not using:** a client-side query cache (TanStack Query/SWR) or list
+virtualization (react-window). Both are the right call once the data volume grows — e.g.
+if this pulled in `/comments` (500 rows) as a live, client-rendered table — but at 10
+customers and 5-row tables they'd be complexity with no payoff. Keeping the challenge
+short meant leaving them out, not forgetting them.
+
 ## Running locally
 
 ```bash
